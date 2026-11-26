@@ -4,17 +4,34 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 HOME_DIR="${HOME:?HOME must be set}"
+XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME_DIR/.config}"
 
 sources=(
   ".zshenv"
-  ".zshrc"
+  ".config/zsh/.zshrc"
+  ".config/zsh/aliases.zsh"
+  ".config/zsh/bindings.zsh"
+  ".config/zsh/fzf.zsh"
+  ".config/zsh/plugins.zsh"
+  ".config/zsh/prompt.zsh"
+  ".config/zsh/starship.toml"
   ".config/ohmyposh/vsp.toml"
 )
+
+target_for() {
+  local relative_path="$1"
+  if [[ "$relative_path" == .config/* ]]; then
+    printf '%s/%s\n' "$XDG_CONFIG_HOME" "${relative_path#.config/}"
+  else
+    printf '%s/%s\n' "$HOME_DIR" "$relative_path"
+  fi
+}
 
 check_link() {
   local relative_path="$1"
   local source="$SCRIPT_DIR/$relative_path"
-  local target="$HOME_DIR/$relative_path"
+  local target
+  target="$(target_for "$relative_path")"
 
   if [[ ! -f "$source" ]]; then
     printf 'Missing source file: %s\n' "$source" >&2
@@ -34,7 +51,7 @@ done
 
 for relative_path in "${sources[@]}"; do
   source="$SCRIPT_DIR/$relative_path"
-  target="$HOME_DIR/$relative_path"
+  target="$(target_for "$relative_path")"
 
   if [[ "$source" -ef "$target" ]]; then
     printf 'Already linked: %s\n' "$target"

@@ -1,3 +1,12 @@
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
+export STARSHIP_CONFIG="$ZDOTDIR/starship.toml"
+
+export ZSH_PROMPT=oh-my-posh
+
 ##### Java + Maven setup #####
 export JAVA_HOME=$HOME/.jdks/corretto-25.0.3
 export M2_HOME=$HOME/tools/apache-maven-3.9.16
@@ -16,21 +25,6 @@ fi
 ##### PATH #####
 export PATH=$PATH:$HOME/.fzf/bin
 export PATH=$PATH:$JAVA_HOME/bin:$M2_HOME/bin
-
-##### Aliases #####
-alias ll='ls -alF'
-alias la='ls -A'
-alias l='ls -CF'
-alias ls='ls --color=auto'
-
-alias grep='grep --color=auto'
-alias fgrep='fgrep --color=auto'
-alias egrep='egrep --color=auto'
-
-alias mvni='mvn clean install'
-
-alias syncstart='sudo systemctl start syncthing@$USER.service'
-
 
 
 ### !!!! obfuscate before commiting !!! ###
